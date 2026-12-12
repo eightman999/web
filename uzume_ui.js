@@ -64,6 +64,7 @@
             compileBtn.focus({ preventScroll: true });
             editor.scrollIntoView({ block: 'center' });
         });
+        button.disabled = false;
     });
 
     function describe(buffer) {
@@ -180,4 +181,6 @@
     });
 
     loadExample(document.querySelector('[data-example="simple"]'));
+    editor.readOnly = false;
+    volume.disabled = false;
 })();
