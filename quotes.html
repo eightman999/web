@@ -6,84 +6,62 @@
   <meta name="description" content="eightman999の個人サイト。Hoi4やMinecraftのMOD作成、プログラミングに関する情報、日々の雑感などを公開しています。">
   <meta name="keywords" content="eightman999, Hoi4, Minecraft, MOD, プログラミング, テキストサイト, 個人サイト, 日記">
   <title>†好きな名言†</title>
+  <link rel="icon" type="image/svg+xml" href="assets/home/cat.svg">
   <link rel="stylesheet" href="styles.css">
+  <script src="navigation.js" defer></script>
+  <script src="quotes.js" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6773256815988241"
      crossorigin="anonymous"></script>
 </head>
-<body>
-
-  <a class="skip-link" href="#main">本文へスキップ</a>
-  <div class="container">
-    <header>
-      <h1>†‡ 好きな名言 ‡†</h1>
-      <p>心に残った言葉たち</p>
+<body id="top">
+  <div class="home">
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="window page-header">
+      <a class="brand" href="index.html">
+        <img src="assets/home/title.svg" alt="eightmanのお部屋 トップへ" width="326" height="36">
+      </a>
+      <div class="page-title">
+        <h1><span class="icon star" aria-hidden="true"></span>好きな言葉</h1>
+        <p>心に残った言葉たち</p>
+      </div>
     </header>
 
-    <marquee class="info-bar" bgcolor="#ffffcc" scrolldelay="80">
-      【工事中】相互リンク募集中です！ LINKページのお問い合わせから連絡ください！【工事中】
-    </marquee>
-
-    <div class="main-wrapper">
-      <aside class="sidebar">
-        <div class="sidebar-box menu">
-          <h3>* M E N U *</h3>
-          <ul>
-            <li><a href="index.html">トップ</a></li>
-            <li><a href="blog.html">ブログ</a></li>
-            <li><a href="works.html">作品集</a></li>
-            <li><a href="docs.html">DevDocs</a></li>
-            <li><a href="uzume_player.html">Uzume Player</a></li>
-            <li><a href="quotes.html">好きな言葉</a></li>
-            <li><a href="omikuji.html">今日のおみくじ</a></li>
-            <li><a href="library.html">書庫</a></li>
-            <li><a href="link.html">LINK</a></li>
-            <li><a href="news.html">更新履歴</a></li>
-            <li><a href="sitemap.html">サイトマップ</a></li>
+    <div class="layout main-wrapper">
+      <nav aria-label="サイト内メニュー">
+        <details class="window" id="menu">
+          <summary><span class="icon folder" aria-hidden="true"></span>メニュー</summary>
+          <ul class="links">
+            <li><a href="index.html"><span class="icon house"></span>トップ</a></li>
+            <li><a href="blog.html"><span class="icon diary"></span>ブログ</a></li>
+            <li><a href="works.html"><span class="icon disk"></span>作品集</a></li>
+            <li><a href="uzume_player.html"><span class="icon music"></span>Uzume Player</a></li>
+            <li><a href="docs.html"><span class="icon computer"></span>DevDocs</a></li>
+            <li><a href="library.html"><span class="icon books"></span>書庫</a></li>
+            <li><a href="quotes.html" aria-current="page"><span class="icon star"></span>好きな言葉</a></li>
+            <li><a href="omikuji.html"><span class="icon fortune"></span>今日のおみくじ</a></li>
+            <li><a href="link.html"><span class="icon globe"></span>リンク集</a></li>
+            <li><a href="news.html"><span class="icon calendar"></span>更新履歴</a></li>
+            <li><a href="sitemap.html"><span class="icon map"></span>サイトマップ</a></li>
           </ul>
-        </div>
-      </aside>
+          <ul class="jump-links">
+            <li><a href="index.html#about">自己紹介</a></li>
+            <li><a href="index.html#tech">技術とか</a></li>
+            <li><a href="index.html#tools">制作環境</a></li>
+            <li><a href="index.html#policy">サイトポリシー</a></li>
+          </ul>
+        </details>
+      </nav>
 
       <main id="main">
-        <!-- quote-itemクラスで各名言を囲む -->
-        <div class="quote-item">
-          <div class="box">
-            <h2>■ 「力は出るもの出せるもの」</h2>
-            <p>
-              普段は弱そうな顔をしている女でも、火事なんぞの時には、たいへんな力が出るもので、重いたんすや大きな長持ち（衣服などを入れる木製の箱）を、遠くまで運び出したりします。人のからだの中には、ひじょうに大きな力かくれています。<br><br>
-               しかし、その力を出さずにいると、だんだん弱くなってしまいますが、出せば出すほど強くなるものです。相撲をとるのも、木のぼりをするのも、お庭をはくのも、お使いにゆくのも、雑巾がけをするのも、、みな力をだすのです。精出して毎日力を出していれば、とうとうどんなに大きい力を持った人になるかしれません。<br><br>
-               人のからだの中にも、大きな力が隠れていますが、人の心の中にはもっと不思議な、もっと大きな力がたくさん隠れています。<br><br>
-               汽車や汽船はスチブンソンやフルトンの頭から出ました。電話はベルという人の頭から、無線電信はマルコニーという人の頭から出てきました。<br><br>
-               不思議なことではありませんか。皆さんも頭の力を養うと、どんな面白いことがその中から出てくるかしれません。
-            </p>
-            <p>羽仁もと子著作集「子供読本」から抜粋、引用</p>
-          </div>
-        </div>
-
-        <!-- quote-itemクラスで各名言を囲む -->
-        <div class="quote-item">
-          <div class="box">
-            <h2>■ 「『やってみよう』と『どうせ駄目だ』」</h2>
-            <p>
-              私たちの精神生活の二つの動力の一つは『やってみよう』と自ら励ます力で、一つは『駄目だ』と抑える力です。<br><br>
-              私たちの中にある『やってみよう』という動力は、実に私たちの創造（つくら）れたままの本体です。ひたすらにそれに従って生きる時に、あふるる恩寵の中に不思議な心の歓びを経験します。<br><br>
-              しかし駄目だ駄目だとささやくものも、また確かに私どもの内部に住んでいるのをどうしましょう。そうしてそれが私たちの創造られた自然でないとすれば、何でしょうか。鉛のように重いのは人の世ではないでしょうか。<br><br>
-              今私たちの中に巣くっている『どうせ駄目だ』という動力は、人の肺臓に住んで健全な呼吸をする力を蝕んでいく黴菌と同じことです。罪と称するのが適当だと思います。<br><br>
-              一番の罪の本源は、心を開いて神の愛とその力を呼吸することをしないことからくるのです。私たちの心の内部が本当に神の光に照らされる時に、罪が育ってゆくことができません。先に育っている罪も死ななければなりません。<br><br>
-              それ故にどうかして私たちは、絶えず私たちの霊の生に入用なものが我らの内に入り来ることの出来るようにしなくてはなりません。
-            </p>
-             <p>羽仁もと子著作集「思想しつつ生活しつつ祈りつつ　中」から抜粋、引用</p>
-          </div>
-        </div>
-
-        <p class="back-link"><a href="index.html">&laquo; トップページに戻る</a></p>
+        <noscript><p class="box">名言一覧を表示するには JavaScript を有効にしてください。</p></noscript>
       </main>
     </div>
 
     <footer>
-      <p><small>Copyright &copy; 2001-2025 eightman999 All Rights Reserved.<br>サイト開設日: 2001年1月1日 / 最終更新日: <script>var d=new Date(document.lastModified);document.write(isNaN(d.getTime())?'2025年6月26日':d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日');</script></small></p>
+      <p><a href="index.html">トップに戻る</a>　<a href="#top">▲ ページの先頭へ</a></p>
+      <p><small>Copyright &copy; 2001-2026 eightman999 All Rights Reserved.<br>サイト開設日: 2001年1月1日 / 最終更新日: <script>var d=new Date(document.lastModified);document.write(isNaN(d.getTime())?'2025年6月26日':d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日');</script></small></p>
     </footer>
   </div>
 
-  <script src="script.js" defer></script>
 </body>
 </html>

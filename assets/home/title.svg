@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163 18" role="img" aria-label="eightmanのお部屋">
+  <defs>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#fffef8" offset=".68"/>
+      <stop stop-color="#f4e9ff" offset=".68"/>
+      <stop stop-color="#e1ccff" offset="1"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#ink)" fill-rule="evenodd">
+    <!-- eightman -->
+    <path d="M2 4h6v1h1v1h1v4H3v2h6v2H2v-1H1v-1H0V6h1V5h1zm1 2v2h4V6z"/>
+    <path d="M12 0h3v3h-3zm0 4h3v10h-3z"/>
+    <path d="M19 4h5v1h1V4h2v12h-1v1h-1v1h-7v-2h6v-3h-1v1h-4v-1h-1v-1h-1V6h1V5h1zm1 2v6h3v-1h1V7h-1V6z"/>
+    <path d="M29 0h3v5h1V4h4v1h1v1h1v8h-3V7h-1V6h-2v1h-1v7h-3z"/>
+    <path d="M43 1h3v3h3v2h-3v6h3v2h-4v-1h-1v-1h-1V6h-2V4h2z"/>
+    <path d="M51 4h2v1h1V4h3v1h1V4h4v1h1v1h1v8h-3V7h-1V6h-1v1h-1v7h-2V7h-1V6h-1v8h-3z"/>
+    <path d="M67 4h7v1h1v1h1v8h-2v-1h-1v1h-5v-1h-1v-1h-1V9h1V8h6V6h-6zm2 6v2h3v-1h1v-1z"/>
+    <path d="M78 4h3v1h1V4h4v1h1v1h1v8h-3V7h-1V6h-2v1h-1v7h-3z"/>
+    <!-- のお部屋 -->
+    <path d="M96 2h7v1h2v1h1v1h1v2h1v4h-1v2h-1v1h-2v1h-4v-2h3v-1h1v-2h1V7h-1V5h-2V4h-1v4h-1v3h-1v2h-1v1h-4v-1h-1v-2h-1V7h1V5h1V4h1V3h1zm1 2v1h-1v2h-1v4h1v1h1v-2h1V7h1V4z"/>
+    <path d="M114 0h2v3h4v2h-4v2h6v1h2v1h1v4h-1v1h-1v1h-5v-2h4v-1h1v-2h-2V9h-5v6h-4v-1h-1v-1h-1v-3h1V9h1V8h2V5h-4V3h4zm0 10h-1v1h-1v1h1v1h1zm7-8h2v1h1v1h1v1h1v2h-2V6h-1V5h-1V4h-1z"/>
+    <path d="M131 0h2v2h3v2h-8V2h3zm-2 4h2v2h2V4h2v2h1v2h-8V6h1zm0 5h7v6h-5v1h-2zm2 2v2h3v-2zm6-10h7v3h-1v2h-1v1h1v2h1v4h-1v1h-3v-2h2V9h-1V8h-1V6h1V4h1V3h-3v13h-2z"/>
+    <path d="M147 0h15v5h-13v7h-1v3h-2v-4h1zm2 2v1h11V2zm1 4h12v1h-7v1h-1v1h5V8h2v1h1v2h-2v-1h-3v1h4v2h-4v1h5v2h-13v-2h6v-1h-5v-2h5v-1h-5V9h1V8h1V7h-2z"/>
+  </g>
+</svg>

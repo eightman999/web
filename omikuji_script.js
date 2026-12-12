@@ -26,271 +26,239 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitButton = document.getElementById('submit-button');
     const submitStatus = document.getElementById('submit-status');
 
-    // --- イベントリスナーの設定 ---
-    if (omikujiButton) {
-        omikujiButton.addEventListener('click', drawOmikuji);
-    }
-    if (submitForm) {
-        submitForm.addEventListener('submit', handleSubmit);
-    }
-    if (submitJinjyaSelect) {
-        submitJinjyaSelect.addEventListener('change', handleJinjyaSelectionChange);
+    const drawControls = document.getElementById('draw-controls');
+    const jinjyaStatus = document.getElementById('jinjya-status');
+    const retryButton = document.getElementById('retry-jinjya');
+    const tagsFieldset = document.getElementById('tags-fieldset');
+    const fortuneInput = document.getElementById('fortune-input');
+    const messageInput = document.getElementById('message-input');
+
+    function setStatus(element, message, error = false) {
+        element.textContent = message;
+        element.classList.toggle('error', error);
     }
 
-    /**
-     * ページの初期化処理
-     */
-    async function initializePage() {
-        await fetchAndPopulateJinjyaList();
-        const existingResult = getTodaysOmikuji();
-        if (existingResult) {
-            displayOmikuji(existingResult);
-            omikujiStatus.textContent = '本日のおみくじは既に引いています。';
-            if(omikujiButton) omikujiButton.disabled = true;
+    // 抽選は JSON、奉納とエラーはプレーンテキスト。旧形式の JSON にも対応する。
+    async function readResult(response) {
+        const body = (await response.text()).trim();
+        return body.startsWith('{') ? JSON.parse(body) : body;
+    }
+
+    function errorMessage(response, result, fallback) {
+        if (response.status === 429) return 'アクセスが集中しています。時間をおいてお試しください。';
+        if (result === 'Too long input') return '各項目を200文字以内にしてください。';
+        if (result === 'Inappropriate content') return '使用できない表現が含まれています。内容を確認してください。';
+        if (result === 'Invalid submission') return '入力内容と奉納先の神社を確認してください。';
+        if (typeof result === 'string' && result.startsWith('Invalid tag category')) {
+            return 'この神社で受け付けていない項目があります。項目別の運勢を確認してください。';
         }
-        // 奉納フォームの初期状態を生成
-        updateSubmitFormTags(null);
+        return typeof result.error === 'string' && result.error ? result.error : fallback;
     }
 
-    // =================================================
-    // 神社リスト関連の機能
-    // =================================================
-
-    /**
-     * APIから神社リストを取得し、ドロップダウンを生成する
-     */
-    async function fetchAndPopulateJinjyaList() {
+    async function fetchJinjyaList() {
+        retryButton.hidden = true;
+        setStatus(jinjyaStatus, '神社一覧を読み込んでいます…');
         try {
             const response = await fetch(JINJYA_LIST_API_URL);
-            if (!response.ok) {
-                throw new Error('神社リストの取得に失敗しました。');
-            }
+            if (!response.ok) throw new Error('神社一覧を取得できませんでした。');
             const data = await response.json();
-            // APIは神社の配列をそのまま返す。旧形式 {success, jinjya:[...]} にも対応
-            const list = Array.isArray(data) ? data : (data && Array.isArray(data.jinjya) ? data.jinjya : null);
-            if (list) {
-                jinjyaList = list; // 取得したリストをキャッシュ
-
-                // ドロップダウンの選択肢をクリア
-                drawJinjyaSelect.innerHTML = '<option value="">すべての神社から</option>';
-                submitJinjyaSelect.innerHTML = '<option value="" disabled selected>神社を選択してください</option>';
-
-                jinjyaList.forEach(jinjya => {
-                    const option = new Option(`${jinjya.name} (${jinjya.id})`, jinjya.id);
-                    drawJinjyaSelect.add(option.cloneNode(true));
-                    submitJinjyaSelect.add(option);
-                });
+            const shrines = Array.isArray(data) ? data : data?.success && data.jinjya;
+            if (!Array.isArray(shrines) || !shrines.length) {
+                throw new Error('神社一覧がありません。');
             }
-        } catch (error) {
-            console.error(error);
-            omikujiStatus.textContent = 'エラー: 神社リストを読み込めませんでした。';
-            submitStatus.textContent = 'エラー: 神社リストを読み込めませんでした。';
+            // select.value は API の ID が数値でも文字列になる。
+            jinjyaList = shrines.map(item => ({ ...item, id: String(item.id) }));
+            for (const shrine of jinjyaList) {
+                const option = new Option(`${shrine.name} (${shrine.id})`, shrine.id);
+                drawJinjyaSelect.add(option.cloneNode(true));
+                submitJinjyaSelect.add(option);
+            }
+            if (todaysResult) showJinjyaName(todaysResult);
+            drawJinjyaSelect.disabled = omikujiButton.disabled;
+            submitJinjyaSelect.disabled = false;
+            submitButton.disabled = false;
+            setStatus(jinjyaStatus, '');
+        } catch {
+            setStatus(jinjyaStatus, '神社一覧を読み込めないため、神社の指定と奉納はできません。', true);
+            retryButton.hidden = false;
         }
     }
 
-    // =================================================
-    // おみくじを引く (Draw) 機能
-    // =================================================
-
-    function getTodayDateString() {
-        const today = new Date();
-        return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    function today() {
+        const date = new Date();
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
     }
 
     function getTodaysOmikuji() {
         try {
-            const storedData = localStorage.getItem('omikujiResult');
-            if (!storedData) return null;
-            const parsedData = JSON.parse(storedData);
-            return (parsedData.date === getTodayDateString()) ? parsedData.result : null;
-        } catch (e) {
+            const saved = JSON.parse(localStorage.getItem('omikujiResult'));
+            return saved?.date === today() && saved.result?.fortune ? saved.result : null;
+        } catch {
             return null;
         }
     }
 
-    function saveTodaysOmikuji(result) {
-        const dataToStore = { date: getTodayDateString(), result: result };
-        localStorage.setItem('omikujiResult', JSON.stringify(dataToStore));
+    function showJinjyaName(data) {
+        const shrine = jinjyaList.find(item => item.id === String(data.jinjya));
+        const name = shrine ? shrine.name : data.jinjya;
+        resultJinjyaName.textContent = name == null ? '' : `【${name}】`;
     }
 
-    /**
-     * エラー応答の本文からメッセージを取り出す。
-     * APIはJSON({error}) のほか、プレーンテキスト（例:「まだ誰も奉納していません🙏」）を返すことがある
-     */
-    async function readErrorMessage(response) {
-        const fallback = `サーバーエラー (${response.status})`;
-        try {
-            const text = (await response.text()).trim();
-            if (!text) return fallback;
-            try {
-                const json = JSON.parse(text);
-                return json.error || json.message || fallback;
-            } catch (e) {
-                return text.length <= 120 ? text : fallback;
-            }
-        } catch (e) {
-            return fallback;
+    function displayOmikuji(data) {
+        showJinjyaName(data);
+        fortuneElement.textContent = data.fortune;
+        messageElement.textContent = data.message || '記載なし';
+        tagsContainer.replaceChildren();
+        const entries = [...Object.entries(data.tags || {}), ...Object.entries(data.extra || {})];
+        for (const [name, value] of entries) {
+            const row = document.createElement('div');
+            row.className = 'omikuji-category';
+            const label = document.createElement('strong');
+            label.textContent = name;
+            row.append(label, '　', String(value));
+            tagsContainer.append(row);
         }
+        drawControls.hidden = true;
+        omikujiResult.hidden = false;
+    }
+
+    function restoreResult() {
+        todaysResult = getTodaysOmikuji();
+        if (!todaysResult) return false;
+        displayOmikuji(todaysResult);
+        setStatus(omikujiStatus, '今日のおみくじはすでに引いています。');
+        return true;
     }
 
     async function drawOmikuji() {
         omikujiButton.disabled = true;
-        omikujiStatus.textContent = '運勢を占っています...';
-        omikujiStatus.style.color = '#333';
-
-        // 「すべての神社から」の場合は、取得済みの神社リストからランダムに1社選んで引く
-        // （APIの jinjya 未指定は神社横断抽選に対応済みだが、旧デプロイでも動くようにしておく）
-        let selectedJinjyaId = drawJinjyaSelect.value;
-        if (!selectedJinjyaId && jinjyaList.length > 0) {
-            selectedJinjyaId = jinjyaList[Math.floor(Math.random() * jinjyaList.length)].id;
-        }
-        const requestUrl = selectedJinjyaId ? `${DRAW_API_URL}?jinjya=${encodeURIComponent(selectedJinjyaId)}` : DRAW_API_URL;
-
+        drawJinjyaSelect.disabled = true;
+        if (restoreResult()) return; // 別タブで引いた場合も同じ結果を表示する。
+        setStatus(omikujiStatus, '運勢を占っています…');
+        const url = new URL(DRAW_API_URL);
+        // 「すべての神社から」は従来どおり各神社を同じ確率で選ぶ。
+        const shrineId = drawJinjyaSelect.value || jinjyaList[Math.floor(Math.random() * jinjyaList.length)]?.id;
+        if (shrineId) url.searchParams.set('jinjya', shrineId);
         try {
-            const response = await fetch(requestUrl);
-            if (!response.ok) {
-                throw new Error(await readErrorMessage(response));
+            const response = await fetch(url, { cache: 'no-store' });
+            const result = await readResult(response);
+            if (response.status === 404 && result === 'まだ誰も奉納していません🙏') {
+                setStatus(omikujiStatus, result);
+                return;
             }
-            const result = await response.json();
-            
-            // APIのレスポンス形式が変更された可能性を考慮
-            const omikujiData = result.omikuji || result;
-
-            if (omikujiData && omikujiData.fortune) {
-                saveTodaysOmikuji(omikujiData);
-                displayOmikuji(omikujiData);
-                omikujiStatus.textContent = '本日のおみくじ結果はこちらです。';
-            } else {
-                throw new Error(result.error || 'おみくじのデータ形式が正しくありません。');
+            const data = result.omikuji || result;
+            if (!response.ok || result.success === false || result.error || !data.fortune) {
+                const reason = (!response.ok || result.success === false) && typeof result.message === 'string'
+                    ? result.message.trim() : '';
+                setStatus(omikujiStatus, errorMessage(response, result, reason || 'おみくじを引けませんでした。'), true);
+                return;
             }
-        } catch (error) {
-            console.error('おみくじ取得中にエラーが発生:', error);
-            omikujiStatus.textContent = `エラー: ${error.message}`;
-            omikujiStatus.style.color = 'red';
-            omikujiButton.disabled = false;
+            todaysResult = data;
+            displayOmikuji(data);
+            setStatus(omikujiStatus, `今日の運勢は「${data.fortune}」です。`);
+            try {
+                localStorage.setItem('omikujiResult', JSON.stringify({ date: today(), result: data }));
+            } catch {
+                setStatus(omikujiStatus, 'このブラウザでは結果を保存できません。ページを閉じると結果が消えます。');
+            }
+        } catch {
+            setStatus(omikujiStatus, 'おみくじを読み込めませんでした。時間をおいてもう一度お試しください。', true);
+        } finally {
+            omikujiButton.disabled = !!todaysResult;
+            drawJinjyaSelect.disabled = !!todaysResult || !jinjyaList.length;
         }
     }
 
-    function displayOmikuji(data) {
-        const fallbackText = '記載なし';
-        const jinjyaInfo = jinjyaList.find(j => j.id === data.jinjya);
-        resultJinjyaName.textContent = jinjyaInfo ? `【${jinjyaInfo.name}】` : `【${data.jinjya}】`;
-        fortuneElement.textContent = data.fortune || fallbackText;
-        messageElement.textContent = data.message || fallbackText;
-        tagsContainer.innerHTML = '';
-
-        const tags = data.tags || {};
-        for (const key in tags) {
-            if (Object.prototype.hasOwnProperty.call(tags, key)) {
-                const categoryDiv = document.createElement('div');
-                categoryDiv.className = 'omikuji-category';
-                categoryDiv.innerHTML = `<strong>${key}:</strong> <span>${tags[key]}</span>`;
-                tagsContainer.appendChild(categoryDiv);
-            }
-        }
-        // ラッキーアイテムなどの追加情報（extra）があれば表示
-        const extra = data.extra || {};
-        const extraKeys = Object.keys(extra);
-        if (extraKeys.length > 0) {
-            const extraDiv = document.createElement('div');
-            extraDiv.className = 'omikuji-extra';
-            extraDiv.textContent = extraKeys.map(key => `${key}: ${extra[key]}`).join(' ／ ');
-            tagsContainer.appendChild(extraDiv);
-        }
-        omikujiResult.style.display = 'block';
+    function readTags() {
+        // API から取得した項目名をフォームのプロパティ名として使わない。
+        return new Map(Array.from(tagsInputContainer.querySelectorAll('input'),
+            input => [input.dataset.tag, input.value]));
     }
 
-    // =================================================
-    // おみくじを奉納する (Submit) 機能
-    // =================================================
+    function updateSubmitFormTags() {
+        const selected = jinjyaList.find(item => item.id === submitJinjyaSelect.value);
+        const previous = readTags();
+        tagsInputContainer.replaceChildren();
+        tagsFieldset.hidden = !selected;
+        if (!selected) return;
 
-    function handleJinjyaSelectionChange() {
-        const selectedJinjyaId = submitJinjyaSelect.value;
-        const selectedJinjya = jinjyaList.find(j => j.id === selectedJinjyaId);
-        updateSubmitFormTags(selectedJinjya);
-    }
-
-    function updateSubmitFormTags(jinjya) {
-        tagsInputContainer.innerHTML = ''; // コンテナをクリア
-        
-        // 固定タグが設定されているかチェック
-        const hasFixedTags = jinjya && jinjya.tags && Object.keys(jinjya.tags).length > 0;
-
-        const tagsToDisplay = hasFixedTags ? jinjya.tags : {
+        const tags = selected.tags && Object.keys(selected.tags).length ? selected.tags : {
             '恋愛': '恋愛運について',
             '仕事': '仕事運について',
             '健康': '健康運について',
             '金運': '金運について',
             '学業': '学業運について'
         };
-
-        for (const key in tagsToDisplay) {
-            const description = tagsToDisplay[key];
-            const formGroup = document.createElement('div');
-            formGroup.className = 'form-group';
-            
+        for (const [name, description] of Object.entries(tags)) {
+            const group = document.createElement('div');
+            group.className = 'form-group';
             const label = document.createElement('label');
-            label.htmlFor = `tag-input-${key}`;
-            label.textContent = key;
-
             const input = document.createElement('input');
+            label.textContent = name;
             input.type = 'text';
-            input.id = `tag-input-${key}`;
-            input.name = key; // フォームデータ収集のためにname属性を設定
-            input.placeholder = description; // ヒントとして説明を表示
-
-            formGroup.appendChild(label);
-            formGroup.appendChild(input);
-            tagsInputContainer.appendChild(formGroup);
+            input.maxLength = messageInput.maxLength;
+            input.id = `tag-input-${tagsInputContainer.childElementCount}`;
+            label.htmlFor = input.id;
+            input.dataset.tag = name;
+            input.placeholder = description;
+            input.value = previous.get(name) || '';
+            group.append(label, input);
+            tagsInputContainer.append(group);
         }
     }
-    
+
     async function handleSubmit(event) {
         event.preventDefault();
-        submitButton.disabled = true;
-        submitStatus.textContent = '奉納しています...';
-        submitStatus.style.color = '#333';
-
-        const formData = new FormData(submitForm);
+        if (submitButton.disabled) return;
+        for (const field of [fortuneInput, messageInput]) {
+            if (!field.value.trim()) {
+                setStatus(submitStatus, '運勢とメッセージは空白だけでは奉納できません。', true);
+                field.focus();
+                return;
+            }
+        }
+        const tagValues = [...readTags()].filter(([, value]) => value.trim());
+        if (tagValues.some(([name]) => name.length > messageInput.maxLength)) {
+            setStatus(submitStatus, '200文字を超える項目名があります。その項目を空欄にしてください。', true);
+            return;
+        }
         const payload = {
             jinjya: submitJinjyaSelect.value,
-            fortune: document.getElementById('fortune-input').value,
-            message: document.getElementById('message-input').value,
-            tags: {}
+            fortune: fortuneInput.value,
+            message: messageInput.value,
+            tags: Object.fromEntries(tagValues)
         };
-
-        // 動的に生成されたタグ入力からデータを収集
-        const tagInputs = tagsInputContainer.querySelectorAll('input');
-        tagInputs.forEach(input => {
-            if (input.value) {
-                payload.tags[input.name] = input.value;
-            }
-        });
-
+        setStatus(submitStatus, '奉納しています…');
+        for (const field of submitForm.elements) field.disabled = true;
         try {
             const response = await fetch(SUBMIT_API_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify(payload)
             });
-
-            if (!response.ok) {
-                throw new Error(await readErrorMessage(response));
+            const result = await readResult(response);
+            const accepted = result === '奉納を受け付けました🙏' || result.success === true;
+            if (!response.ok || result.error || !accepted) {
+                const fallback = response.ok ? '奉納の結果を確認できませんでした。入力内容は残してあります。' : '奉納が受理されませんでした。';
+                setStatus(submitStatus, errorMessage(response, result, fallback), true);
+                return;
             }
-            const responseData = await response.json().catch(() => ({}));
-            submitStatus.textContent = responseData.message || '奉納を受け付けました🙏';
-            submitStatus.style.color = 'green';
+            setStatus(submitStatus, typeof result === 'string' ? result : result.message || '奉納を受け付けました。');
             submitForm.reset();
-            handleJinjyaSelectionChange(); // フォームを初期状態に戻す
-        } catch (error) {
-            console.error('奉納中にエラーが発生:', error);
-            submitStatus.textContent = `エラー: ${error.message}`;
-            submitStatus.style.color = 'red';
+            updateSubmitFormTags();
+        } catch {
+            setStatus(submitStatus, '奉納の結果を確認できませんでした。入力内容は残してあります。', true);
         } finally {
-            submitButton.disabled = false;
+            for (const field of submitForm.elements) field.disabled = false;
         }
     }
 
-    // --- 初期化処理の実行 ---
-    initializePage();
+    // 一覧の読み込みを待たずに保存済みの結果を復元し、二重に引くのを防ぐ。
+    let todaysResult;
+    omikujiButton.disabled = restoreResult();
+    omikujiButton.addEventListener('click', drawOmikuji);
+    retryButton.addEventListener('click', fetchJinjyaList);
+    submitForm.addEventListener('submit', handleSubmit);
+    submitJinjyaSelect.addEventListener('change', updateSubmitFormTags);
+    fetchJinjyaList();
 });

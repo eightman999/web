@@ -7,125 +7,137 @@
   <meta name="keywords" content="eightman999, Hoi4, Minecraft, MOD, プログラミング, テキストサイト, 個人サイト, 日記">
   <meta name="robots" content="noai, noimageai">
   <title>†eightmanのお部屋†</title>
-  <link rel="stylesheet" href="styles.css">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6773256815988241"
+  <link rel="icon" type="image/svg+xml" href="assets/home/cat.svg">
+  <link rel="stylesheet" type="text/css" href="styles.css">
+  <link rel="stylesheet" type="text/css" href="home.css">
+  <script src="navigation.js" defer></script>
+  <script src="quotes.js" defer></script>
+  <script type="text/javascript" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6773256815988241"
      crossorigin="anonymous"></script>
 </head>
-<body>
-
-  <a class="skip-link" href="#main">本文へスキップ</a>
-  <div class="container">
-    <header>
-      <h1>†‡ eightmanのお部屋 ‡†</h1>
-      <p>あなたは 
-        <!-- FC2カウンター ここから -->
-        <script language="javascript" type="text/javascript" src="https://counter1.fc2.com/counter.php?id=40404556&main=1"></script>
-        <noscript><img src="https://counter1.fc2.com/counter_img.php?id=40404556&main=1" alt="counter" /></noscript>
-        <!-- FC2カウンター ここまで -->
-      人目のお客様です。いつもありがとうございます！
-      </p>
+<body id="top">
+  <div class="home">
+    <a class="skip" href="#about">本文へ移動</a>
+    <header class="window">
+      <div class="room">
+        <div class="greeting">
+          <h1><img src="assets/home/title.svg" alt="eightmanのお部屋" width="489" height="54"></h1>
+          <p>ようこそ、eightman999 の個人サイトへ！</p>
+        </div>
+      </div>
+      <div class="notice">
+        <p><span class="icon globe" aria-hidden="true"></span><span><span class="notice-more">当サイトはリンクフリーです。 </span><a href="link.html#banner">リンク用バナー</a><span class="notice-end">はこちら</span></span></p>
+        <button id="bgm-toggle" type="button" class="button" aria-pressed="false" title="自作の音楽言語 Uzume で書いた曲を再生・停止" disabled>
+          <span class="icon music" aria-hidden="true"></span>BGM <span class="play-state">OFF</span>
+        </button>
+      </div>
     </header>
 
-    <marquee class="info-bar" bgcolor="#ffffcc" scrolldelay="80">
-      【工事中】相互リンク募集中です！ LINKページのお問い合わせから連絡ください！【工事中】
-    </marquee>
-
-    <div class="main-wrapper">
-      <!-- サイドバーを左側に配置 -->
-      <aside class="sidebar">
-        <div class="sidebar-box menu">
-          <h3>* M E N U *</h3>
-          <ul>
+    <div class="layout">
+      <nav aria-label="サイト内メニュー">
+        <details class="window" id="menu">
+          <summary><span class="icon folder" aria-hidden="true"></span>メニュー</summary>
+          <ul class="links">
+            <li><a href="#top" aria-current="page"><span class="icon house"></span>トップ</a></li>
+            <li><a href="blog.html"><span class="icon diary"></span>ブログ</a></li>
+            <li><a href="works.html"><span class="icon disk"></span>作品集</a></li>
+            <li><a href="uzume_player.html"><span class="icon music"></span>Uzume Player</a></li>
+            <li><a href="docs.html"><span class="icon computer"></span>DevDocs</a></li>
+            <li><a href="library.html"><span class="icon books"></span>書庫</a></li>
+            <li><a href="quotes.html"><span class="icon star"></span>好きな言葉</a></li>
+            <li><a href="omikuji.html"><span class="icon fortune"></span>今日のおみくじ</a></li>
+            <li><a href="link.html"><span class="icon globe"></span>リンク集</a></li>
+            <li><a href="news.html"><span class="icon calendar"></span>更新履歴</a></li>
+            <li><a href="sitemap.html"><span class="icon map"></span>サイトマップ</a></li>
+          </ul>
+          <ul class="jump-links">
             <li><a href="#about">自己紹介</a></li>
-            <li><a href="blog.html">ブログ</a></li>
             <li><a href="#tech">技術とか</a></li>
             <li><a href="#tools">制作環境</a></li>
-            <li><a href="quotes.html">好きな言葉</a></li>
-            <li><a href="omikuji.html">今日のおみくじ</a></li>
-            <li><a href="works.html">作品集</a></li>
-            <li><a href="docs.html">DevDocs</a></li>
-            <li><a href="uzume_player.html">Uzume Player</a></li>
-            <li><a href="library.html">書庫</a></li>
-            <li><a href="link.html">LINK</a></li>
-            <li><a href="news.html">更新履歴</a></li>
-            <li><a href="sitemap.html">サイトマップ</a></li>
             <li><a href="#policy">サイトポリシー</a></li>
           </ul>
-        </div>
-        <div class="sidebar-box">
-          <h3>* 現在の閲覧者数 *</h3>
-          <!-- FC2カウンター ここから -->
-          <script language="javascript" type="text/javascript" src="https://counter1.fc2.com/views.php?id=40404556&main=1"></script>
-          <noscript><img src="https://counter1.fc2.com/counter_now.php?id=40404556&main=1" alt="counter" /></noscript>
-          <!-- FC2カウンター ここまで -->
-        </div>
-        <div class="sidebar-box">
-          <h3>* サイトBGM *</h3>
-          <p style="font-size:12px;">自作の音楽言語 Uzume で書いた短い曲です。</p>
-          <p style="text-align:center;">
-            <button id="bgm-toggle" class="omikuji-button" style="font-size:14px; padding:8px 16px;">♪ BGMをならす</button>
-          </p>
-        </div>
-      </aside>
+        </details>
+      </nav>
 
-      <main id="main">
-        <div class="box" id="about">
-          <h2>■ 自己紹介</h2>
-          <p>HN: eightman999</p>
-          <p>好きなこと：料理をすること、食べること</p>
-          <p>最近はHoi4やMinecraftのMOD作成、ツール開発に力を入れています。テキストサイトとか好きでした。</p>
-          <p>自作の音楽プログラミング言語「<a href="works.html">Uzume</a>」や、macOS向けの差分ツール「DiffLoupe」など、気になったものを形にしています。</p>
-          <p>作ったものは <a href="works.html">作品集</a> に、コードは <a href="https://github.com/eightman999" target="_blank">GitHub（eightman999）</a> にまとめています。ご連絡は <a href="link.html">お問い合わせ</a> までどうぞ。</p>
-        </div>
-
-        <div class="box" id="news">
-          <h2>■ 更新履歴</h2>
-          <ul>
-            <li><b>2026.06.17</b> - サイトをリニューアル。スマホ対応・作品集の刷新・BGMを新設しました。</li>
-            <li><b>2026.06.17</b> - <a href="works.html">作品集</a>に DiffLoupe / Uzume / jinjya-api ほかを掲載。</li>
-          </ul>
-          <p style="text-align: right; font-size: 12px; margin-top: 10px;">
-            <a href="news.html">更新履歴をすべて見る &raquo;</a>
-          </p>
-        </div>
-
-        <div class="box" id="tech">
-          <h2>■ Tech Stack & MOD開発</h2>
-          <ul>
-            <li>Hoi4 Modding</li>
-            <li>Minecraft Modding</li>
-            <li>Python / Java / Kotlin</li>
-            <li>HTML / CSS / JavaScript</li>
-            <li>Swift / C / C#</li>
-          </ul>
-        </div>
-
-        <div class="box" id="tools">
-          <h2>■ 使用ツール</h2>
-          <p>VSCode, Xcode, GitHub, Claude, Gemini, ChatGPT</p>
-        </div>
-
-        <div class="box" id="quotes">
-          <h2>■ 今日の名言</h2>
-          <div id="daily-quote-box">
-            <p>読み込み中...</p>
+      <main>
+        <details class="window" id="about" open>
+          <summary><h2><span class="icon identity" aria-hidden="true"></span>自己紹介</h2></summary>
+          <div class="profile content">
+            <img class="portrait" src="assets/home/cat.svg" alt="ヘッドホンをつけた三毛猫" width="96" height="96">
+            <h3>eightman999</h3>
+            <div class="bio">
+              <p>好きなものは、料理、食べること、昔のテキストサイト。<br>最近は HoI4 や Minecraft の MOD 制作とツール開発に力を入れています。</p>
+              <p>自作の音楽言語「<a href="uzume_player.html">Uzume</a>」や、macOS 向けの差分ツール「<a href="works.html#diffloupe">DiffLoupe</a>」など、気になったものを形にしています。ここの BGM も Uzume で書きました。</p>
+            </div>
+            <div class="shortcuts">
+              <a class="button" href="works.html"><span class="icon folder"></span>作品集</a>
+              <a class="button" href="https://github.com/eightman999" target="_blank" rel="noopener"><span class="icon computer"></span>GitHub</a>
+              <a class="button" href="blog.html"><span class="icon diary"></span>ブログ</a>
+            </div>
           </div>
-          <p style="text-align: right; font-size: 12px; margin-top: 10px;">
-            <a href="quotes.html">名言一覧へ &raquo;</a>
-          </p>
-        </div>
-        
-        <div class="box" id="policy">
-          <h2>■ サイトポリシー</h2>
-          <p><b>リンクについて</b><br>
-          当サイトはリンクフリーです。リンクを貼る際の報告は特に必要ありません。<br>
-          ただし、画像などのファイルへ直接リンクを貼る行為は、サーバーに負担がかかるためご遠慮ください。
-          </p>
-          <p><b>著作権について</b><br>
-          当サイトで公開している文章や画像などのコンテンツの著作権は、特に記載がない限り管理人であるeightman999に帰属します。無断での転載はご遠慮ください。
-          </p>
-        </div>
+        </details>
+
+        <details class="window" id="news" open>
+          <summary><h2><span class="icon calendar" aria-hidden="true"></span>更新履歴</h2></summary>
+          <div class="content">
+            <ul class="updates">
+              <li><time datetime="2026-12-13">2026.12.13</time><span>夜空とドット絵に模様替え。<a href="uzume_player.html">Uzume Player</a> や <a href="docs.html">DevDocs</a> も更新しました。</span></li>
+              <li><time datetime="2026-09-22">2026.09.22</time><span>BBS とポエムを閉鎖しました。ご利用ありがとうございました。</span></li>
+              <li><time datetime="2026-06-24">2026.06.24</time><span>開発に使っている公式ドキュメントを <a href="docs.html">DevDocs</a> にまとめました。</span></li>
+            </ul>
+            <p class="more"><a href="news.html">更新履歴をすべて見る &raquo;</a></p>
+          </div>
+        </details>
+
+        <details class="window" id="tech" open>
+          <summary><h2><span class="icon computer" aria-hidden="true"></span>技術と制作環境</h2></summary>
+          <dl class="content setup">
+            <dt>MOD 制作</dt><dd>HoI4 / Minecraft</dd>
+            <dt>言語</dt><dd>Python / Java / Kotlin / HTML / CSS / JavaScript / Swift / C / C#</dd>
+            <dt id="tools">使用ツール</dt><dd>VS Code、Xcode、GitHub、Claude、Gemini、ChatGPT</dd>
+          </dl>
+        </details>
+
+        <details class="window" id="quotes" open>
+          <summary><h2><span class="icon star" aria-hidden="true"></span>今日の名言</h2></summary>
+          <div class="content">
+            <div id="daily-quote-box"><p>日替わりで好きな言葉を紹介しています。</p></div>
+            <p class="more"><a href="quotes.html">名言一覧へ &raquo;</a></p>
+          </div>
+        </details>
+
+        <details class="window" id="policy" open>
+          <summary><h2><span class="icon file" aria-hidden="true"></span>サイトポリシー</h2></summary>
+          <div class="content">
+            <p><b>リンクについて</b><br>
+            当サイトはリンクフリーです。リンクを貼る際の報告は特に必要ありません。<br>
+            ただし、画像などのファイルへ直接リンクを貼る行為は、サーバーに負担がかかるためご遠慮ください。</p>
+            <p><b>著作権について</b><br>
+            当サイトで公開している文章や画像などのコンテンツの著作権は、特に記載がない限り管理人であるeightman999に帰属します。無断での転載はご遠慮ください。</p>
+          </div>
+        </details>
+        <p class="back"><a href="#top">▲ ページの先頭へ</a></p>
       </main>
+
+      <details class="window visitors" open>
+        <summary><span class="icon heart" aria-hidden="true"></span>カウンター</summary>
+        <div class="content">
+          <p>あなたは
+            <span class="count">
+              <script type="text/javascript" src="https://counter1.fc2.com/counter.php?id=40404556&amp;main=1"></script>
+              <noscript><img src="https://counter1.fc2.com/counter_img.php?id=40404556&amp;main=1" alt="訪問者数"></noscript>
+            </span>
+            人目のお客様です。
+          </p>
+          <p>現在の閲覧者数
+            <span class="count">
+              <script type="text/javascript" src="https://counter1.fc2.com/views.php?id=40404556&amp;main=1"></script>
+              <noscript><img src="https://counter1.fc2.com/counter_now.php?id=40404556&amp;main=1" alt="閲覧者数"></noscript>
+            </span>
+          </p>
+          <p>キリ番を踏んだら、記念にスクショをどうぞ！</p>
+        </div>
+      </details>
     </div>
 
     <footer>
@@ -140,53 +152,12 @@
            (adsbygoogle = window.adsbygoogle || []).push({});
       </script>
       -->
-      <p><small>Copyright &copy; 2001-2025 eightman999 All Rights Reserved.<br>サイト開設日: 2001年1月1日 / 最終更新日: <script>var d=new Date(document.lastModified);document.write(isNaN(d.getTime())?'2025年6月26日':d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日');</script></small></p>
+      <a href="link.html#banner"><img src="banner.svg" alt="リンク用バナーのご案内" width="88" height="31"></a>
+      <p><small>Copyright &copy; 2001-2026 eightman999 All Rights Reserved.<br>サイト開設日: 2001年1月1日 / 最終更新日: <script type="text/javascript">var d=new Date(document.lastModified);document.write(isNaN(d.getTime())?'2025年6月26日':d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日');</script></small></p>
     </footer>
   </div>
 
-  <script src="script.js" defer></script>
-  <!-- サイトBGM: 自作音楽言語 Uzume で再生（ユーザー操作で開始／自動再生はしません） -->
-  <script src="uzume.js"></script>
-  <script>
-  (function () {
-    var btn = document.getElementById('bgm-toggle');
-    if (!btn) return;
-    if (typeof UzumeCompiler === 'undefined') { btn.disabled = true; btn.textContent = '♪ BGM (利用不可)'; return; }
-    var SRC = "set tempo(108);\n" +
-              "set wave(sine);\n" +
-              "a = measure [nE4-1, nG4-1, nA4-1, nB4-1];\n" +
-              "b = measure [nA4-1, nG4-1, nE4-2];\n" +
-              "c = measure [nD4-1, nE4-1, nG4-1, nA4-1];\n" +
-              "d = measure [nE4-2, nD4-1, nC4-1];\n" +
-              "read(a);\nread(b);\nread(c);\nread(d);";
-    var compiler = null, compiled = null, on = false, busy = false;
-    function setLabel() { btn.textContent = on ? '■ BGMをとめる' : '♪ BGMをならす'; }
-    async function ensure() {
-      if (!compiler) {
-        compiler = new UzumeCompiler();
-        if (compiler.audioEngine) compiler.audioEngine.setMasterVolume(0.18);
-        compiled = await compiler.compile(SRC);
-      }
-    }
-    async function loop() {
-      while (on) {
-        try { await compiler.play(compiled); }
-        catch (e) { break; }
-      }
-    }
-    btn.addEventListener('click', async function () {
-      if (busy) return;
-      busy = true;
-      try {
-        if (!on) { await ensure(); on = true; setLabel(); loop(); }
-        else { on = false; setLabel(); if (compiler && compiler.stop) compiler.stop(); }
-      } catch (e) {
-        on = false; btn.disabled = true; btn.textContent = '♪ BGM (利用不可)';
-        console.warn('BGM error:', e);
-      }
-      busy = false;
-    });
-  })();
-  </script>
+  <script type="text/javascript" src="uzume.js" defer></script>
+  <script type="text/javascript" src="script.js" defer></script>
 </body>
 </html>

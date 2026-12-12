@@ -5,11 +5,27 @@ let ghostCounter = Math.floor(Math.random() * 999) + 1;
 document.addEventListener('DOMContentLoaded', function() {
     updateGhostCounter();
     initializeSecretFeatures();
+    document.getElementById('add-message').addEventListener('click', addGhostMessage);
+    for (const button of document.querySelectorAll('[aria-controls]')) {
+        const answer = document.getElementById(button.getAttribute('aria-controls'));
+        button.addEventListener('click', () => {
+            answer.hidden = !answer.hidden;
+            button.setAttribute('aria-expanded', String(!answer.hidden));
+            if (answer.hidden) return;
+            if (answer.id === 'final-secret') {
+                playVictorySound();
+                if (!matchMedia('(prefers-reduced-motion: reduce)').matches) createConfetti();
+            } else {
+                playMysterySound();
+            }
+        });
+    }
 });
 
 function updateGhostCounter() {
     const counter = document.getElementById('ghost-counter');
     if (counter) {
+        counter.textContent = String(ghostCounter).padStart(3, '0');
         // ランダムに変動する不気味なカウンター
         setInterval(() => {
             ghostCounter += Math.floor(Math.random() * 3) - 1; // -1, 0, 1のランダム
@@ -20,69 +36,36 @@ function updateGhostCounter() {
     }
 }
 
-// 秘密の答えを表示する関数
-function revealSecret(secretNumber) {
-    const secretDiv = document.getElementById('secret-' + secretNumber);
-    if (secretDiv) {
-        secretDiv.style.display = secretDiv.style.display === 'none' ? 'block' : 'none';
-        
-        // 秘密が明かされた時の効果音（Web Audio API使用）
-        playMysterySound();
-    }
-}
-
-// 最終秘密を表示
-function revealFinalSecret() {
-    const finalSecret = document.getElementById('final-secret');
-    if (finalSecret) {
-        finalSecret.style.display = finalSecret.style.display === 'none' ? 'block' : 'none';
-        
-        if (finalSecret.style.display === 'block') {
-            // 特別な効果音
-            playVictorySound();
-            // 紙吹雪効果（簡易版）
-            createConfetti();
-        }
-    }
-}
-
-// 幽霊メッセージを追加
+// 画面内だけの書き込み。入力はすべてプレーンテキストで扱う。
 function addGhostMessage() {
     const message = prompt('あなたのメッセージを残してください（50文字以内）:');
-    if (message && message.length <= 50) {
-        const ghostBoard = document.getElementById('ghost-board');
-        const now = new Date();
-        const h24 = now.getHours();
-        const timestamp = now.getFullYear() + '.' +
-                         (now.getMonth() + 1).toString().padStart(2, '0') + '.' +
-                         now.getDate().toString().padStart(2, '0') + ' ' +
-                         (h24 < 12 ? '午前' : '午後') +
-                         ((h24 % 12) || 12).toString().padStart(2, '0') + ':' +
-                         now.getMinutes().toString().padStart(2, '0');
-        
-        const messageDiv = document.createElement('div');
-        messageDiv.className = 'whisper';
-        messageDiv.style.cssText = 'margin: 10px 0; padding: 10px; border-left: 2px solid #9400d3; animation: fadeIn 2s;';
-        messageDiv.innerHTML = `
-            <em>"${message}"</em>
-            <span style="float: right;">- ${timestamp}</span>
-        `;
-        
-        // 既存のメッセージの前に挿入
-        const addButton = ghostBoard.querySelector('.hidden-message');
-        ghostBoard.insertBefore(messageDiv, addButton);
-        
-        // フェードイン効果を追加
-        const style = document.createElement('style');
-        style.textContent = '@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }';
-        document.head.appendChild(style);
+    if (!message?.trim()) return;
+    const status = document.getElementById('ghost-status');
+    if (Array.from(message).length > 50) {
+        status.textContent = '50文字以内で入力してください。';
+        return;
     }
+    const entry = document.createElement('div');
+    entry.className = 'whisper';
+    const text = document.createElement('em');
+    text.textContent = '「' + message + '」';
+    const date = document.createElement('span');
+    date.textContent = new Date().toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' });
+    entry.append(text, date);
+    document.getElementById('add-message').before(entry);
+    status.textContent = 'この画面に表示しました。再読み込みすると消えます。';
 }
 
 // Web Audio APIを使った効果音
+let mysteryAudio;
+function getMysteryAudio() {
+    if (!mysteryAudio) mysteryAudio = new (window.AudioContext || window.webkitAudioContext)();
+    return mysteryAudio;
+}
+
 function playMysterySound() {
     try {
-        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const audioContext = getMysteryAudio();
         const oscillator = audioContext.createOscillator();
         const gainNode = audioContext.createGain();
         
@@ -105,7 +88,7 @@ function playMysterySound() {
 
 function playVictorySound() {
     try {
-        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const audioContext = getMysteryAudio();
         
         // C - E - G - C の和音
         const frequencies = [261.63, 329.63, 392, 523.25];
@@ -201,35 +184,13 @@ function initializeSecretFeatures() {
     });
 }
 
+let revealTimer;
 function activateKonamiEasterEgg() {
     alert('🎊 隠しコマンド発動！ 🎊\nあなたは真の秘密の守り人です！');
-    
-    // 全ての隠された要素を一時的に表示
-    const hiddenElements = document.querySelectorAll('[id^="secret-"], #final-secret');
-    hiddenElements.forEach(el => {
-        el.style.display = 'block';
-        el.style.border = '2px solid gold';
-    });
-    
-    // 背景色を虹色に変更
-    document.body.style.animation = 'rainbow 2s infinite';
-    const rainbowStyle = document.createElement('style');
-    rainbowStyle.textContent = `
-        @keyframes rainbow {
-            0% { filter: hue-rotate(0deg); }
-            100% { filter: hue-rotate(360deg); }
-        }
-    `;
-    document.head.appendChild(rainbowStyle);
-    
-    // 5秒後に元に戻す
-    setTimeout(() => {
-        hiddenElements.forEach(el => {
-            el.style.display = 'none';
-            el.style.border = '';
-        });
-        document.body.style.animation = '';
-    }, 5000);
+    // 元から開いていた答えは閉じず、一時表示だけ解除する。
+    document.body.classList.add('reveal-all');
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(() => document.body.classList.remove('reveal-all'), 5000);
 }
 
 function showRandomSpiritMessage() {

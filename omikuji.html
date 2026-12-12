@@ -6,119 +6,123 @@
   <meta name="description" content="eightman999の個人サイト。Hoi4やMinecraftのMOD作成、プログラミングに関する情報、日々の雑感などを公開しています。">
   <meta name="keywords" content="eightman999, Hoi4, Minecraft, MOD, プログラミング, テキストサイト, 個人サイト, 日記">
   <title>†今日のおみくじ†</title>
+  <link rel="icon" type="image/svg+xml" href="assets/home/cat.svg">
   <link rel="stylesheet" href="styles.css">
+  <script src="navigation.js" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6773256815988241"
      crossorigin="anonymous"></script>
   <!-- defer属性を追加して、HTMLの解析をブロックしないようにしています -->
   <script src="omikuji_script.js" defer></script>
 </head>
-<body>
-
-  <a class="skip-link" href="#main">本文へスキップ</a>
-  <div class="container">
-    <header>
-      <h1>†‡ 今日のおみくじ ‡†</h1>
-      <p>今日の運勢を占ってみましょう</p>
+<body id="top">
+  <div class="home">
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="window page-header">
+      <a class="brand" href="index.html">
+        <img src="assets/home/title.svg" alt="eightmanのお部屋 トップへ" width="326" height="36">
+      </a>
+      <div class="page-title">
+        <h1><span class="icon fortune" aria-hidden="true"></span>今日のおみくじ</h1>
+        <p>今日の運勢を占ってみましょう</p>
+      </div>
     </header>
 
-    <marquee class="info-bar" bgcolor="#ffffcc" scrolldelay="80">
-      【工事中】相互リンク募集中です！ LINKページのお問い合わせから連絡ください！【工事中】
-    </marquee>
-
-    <div class="main-wrapper">
-      <aside class="sidebar">
-        <div class="sidebar-box menu">
-          <h3>* M E N U *</h3>
-          <ul>
-            <li><a href="index.html">トップ</a></li>
-            <li><a href="blog.html">ブログ</a></li>
-            <li><a href="works.html">作品集</a></li>
-            <li><a href="docs.html">DevDocs</a></li>
-            <li><a href="uzume_player.html">Uzume Player</a></li>
-            <li><a href="quotes.html">好きな言葉</a></li>
-            <li><a href="omikuji.html">今日のおみくじ</a></li>
-            <li><a href="library.html">書庫</a></li>
-            <li><a href="link.html">LINK</a></li>
-            <li><a href="news.html">更新履歴</a></li>
-            <li><a href="sitemap.html">サイトマップ</a></li>
+    <div class="layout main-wrapper">
+      <nav aria-label="サイト内メニュー">
+        <details class="window" id="menu">
+          <summary><span class="icon folder" aria-hidden="true"></span>メニュー</summary>
+          <ul class="links">
+            <li><a href="index.html"><span class="icon house"></span>トップ</a></li>
+            <li><a href="blog.html"><span class="icon diary"></span>ブログ</a></li>
+            <li><a href="works.html"><span class="icon disk"></span>作品集</a></li>
+            <li><a href="uzume_player.html"><span class="icon music"></span>Uzume Player</a></li>
+            <li><a href="docs.html"><span class="icon computer"></span>DevDocs</a></li>
+            <li><a href="library.html"><span class="icon books"></span>書庫</a></li>
+            <li><a href="quotes.html"><span class="icon star"></span>好きな言葉</a></li>
+            <li><a href="omikuji.html" aria-current="page"><span class="icon fortune"></span>今日のおみくじ</a></li>
+            <li><a href="link.html"><span class="icon globe"></span>リンク集</a></li>
+            <li><a href="news.html"><span class="icon calendar"></span>更新履歴</a></li>
+            <li><a href="sitemap.html"><span class="icon map"></span>サイトマップ</a></li>
           </ul>
-        </div>
-        <div class="sidebar-box">
-          <h3>* プロフィール *</h3>
-          <p>eightman999<br>インターネットの片隅でひっそり暮らしています。</p>
-        </div>
-      </aside>
-      
+          <ul class="jump-links">
+            <li><a href="index.html#about">自己紹介</a></li>
+            <li><a href="index.html#tech">技術とか</a></li>
+            <li><a href="index.html#tools">制作環境</a></li>
+            <li><a href="index.html#policy">サイトポリシー</a></li>
+          </ul>
+        </details>
+      </nav>
+
       <main id="main">
-        <!-- おみくじを引くセクション -->
         <div class="box">
-          <h2>† おみくじを引く †</h2>
-          <div class="form-group">
+          <h2>おみくじを引く</h2>
+          <p>おみくじは一日一回。今日の結果はこのブラウザに残ります。</p>
+          <noscript>おみくじを利用するには JavaScript を有効にしてください。</noscript>
+          <div id="draw-controls">
+            <div class="form-group">
               <label for="draw-jinjya-select">神社を選ぶ</label>
-              <select id="draw-jinjya-select">
+              <select id="draw-jinjya-select" disabled>
                 <option value="">すべての神社から</option>
-                <!-- JavaScriptによって動的に神社が追加されます -->
               </select>
+            </div>
+            <div class="actions">
+              <button id="omikuji-button" type="button" class="omikuji-button" disabled>今日の運勢を占う</button>
+            </div>
           </div>
-          <p style="text-align: center;">
-            <button id="omikuji-button" class="omikuji-button">今日の運勢を占う</button>
-          </p>
-          
-          <!-- おみくじ結果表示エリア -->
-          <div id="omikuji-result" style="display: none; margin-top: 20px;">
+          <p id="omikuji-status" class="status" role="status"></p>
+          <div id="omikuji-result" hidden>
             <div class="omikuji-paper">
               <div id="result-jinjya-name" class="omikuji-jinjya"></div>
               <div class="omikuji-fortune" id="omikuji-fortune"></div>
               <div class="omikuji-message" id="omikuji-message"></div>
-              <!-- 動的にタグが挿入されるコンテナ -->
               <div id="omikuji-tags-container"></div>
             </div>
           </div>
-          
-          <div id="omikuji-status" style="text-align: center; margin-top: 20px; font-weight: bold;"></div>
         </div>
 
-        <!-- おみくじを奉納するセクション -->
         <div class="box">
-          <h2>† おみくじを奉納する †</h2>
-          <p>自分でおみくじを作って奉納できます。奉納されたおみくじは、他の誰かが引くことになります。</p>
+          <h2>おみくじを奉納する</h2>
+          <p>あなたが書いたおみくじを、いつか誰かが引きます。運勢・メッセージ・項目別の運勢はそれぞれ200文字までです。</p>
+          <p id="jinjya-status" class="status" role="status"></p>
+          <button id="retry-jinjya" type="button" class="button" hidden>神社一覧を再読み込み</button>
           <form id="submit-form" class="omikuji-form">
             <div class="form-group">
-              <label for="submit-jinjya-select">奉納先の神社を選ぶ</label>
-              <select id="submit-jinjya-select" required>
-                <option value="" disabled selected>神社を選択してください</option>
-                <!-- JavaScriptによって動的に神社が追加されます -->
+              <label for="submit-jinjya-select">奉納先の神社</label>
+              <select id="submit-jinjya-select" required disabled>
+                <option value="" disabled selected>神社を選んでください</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="fortune-input">運勢 (例: 大吉, 凶)</label>
-              <input type="text" id="fortune-input" required>
+              <label for="fortune-input">運勢</label>
+              <input type="text" id="fortune-input" placeholder="大吉、吉、末吉など" maxlength="200" required>
             </div>
             <div class="form-group">
               <label for="message-input">メッセージ</label>
-              <textarea id="message-input" rows="3" required></textarea>
+              <textarea id="message-input" rows="3" maxlength="200" required></textarea>
             </div>
-            <fieldset id="tags-fieldset">
-              <legend>詳細な運勢 (tags)</legend>
-              <!-- JavaScriptによって動的にフォームが生成されます -->
+            <fieldset id="tags-fieldset" hidden>
+              <legend>項目別の運勢（任意）</legend>
               <div id="tags-input-container"></div>
             </fieldset>
-            <div style="text-align: center; margin-top: 20px;">
-                <button type="submit" id="submit-button" class="omikuji-button">奉納する</button>
+            <div class="actions">
+              <button type="submit" id="submit-button" class="omikuji-button" disabled>奉納する</button>
             </div>
           </form>
-          <div id="submit-status" style="text-align: center; margin-top: 20px; font-weight: bold;"></div>
+          <p id="submit-status" class="status" role="status"></p>
         </div>
-
-        <p class="back-link"><a href="index.html">&laquo; トップページに戻る</a></p>
       </main>
+      <div class="window sidebar-note">
+        <a href="index.html#about">eightman999</a>
+        <p>インターネットの片隅でひっそり暮らしています。</p>
+      </div>
+
     </div>
 
     <footer>
-      <p><small>Copyright &copy; 2001-2025 eightman999 All Rights Reserved.<br>
+      <p><a href="index.html">トップに戻る</a>　<a href="#top">▲ ページの先頭へ</a></p>
+      <p><small>Copyright &copy; 2001-2026 eightman999 All Rights Reserved.<br>
       このサイトはFICTIONです。実在の人物・団体とは一切関係ありません。</small></p>
     </footer>
   </div>
-  <script src="script.js" defer></script>
 </body>
 </html>
