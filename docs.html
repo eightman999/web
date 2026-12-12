@@ -1,0 +1,417 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="eightman999が制作で実際に使っている技術・サービスの公式ドキュメント集（DevDocs）。GitHub・Cloudflare・Swift・Kotlin・Claude/MCP・HOI4 modding・伺かなど。">
+  <meta name="keywords" content="eightman999, ドキュメント, DevDocs, 技術スタック, Swift, Kotlin, Cloudflare, GitHub, Claude, MCP, HOI4, 伺か">
+  <title>†DevDocs†</title>
+  <link rel="icon" type="image/svg+xml" href="assets/home/cat.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="navigation.js" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6773256815988241"
+     crossorigin="anonymous"></script>
+  <style>
+    .dp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 10px;
+    }
+    .dp-controls label {
+      flex: 1 1 250px;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .dp-controls input, .dp-controls select {
+      display: block;
+      margin-top: 4px;
+      width: 100%;
+      height: 42px;
+      font-weight: normal;
+    }
+    .dp-controls input { font-size: 16px; }
+    .dp-controls select { font-size: 14px; padding-inline: 6px; }
+    .dp-controls .button { height: 42px; }
+    .dp-status {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .dp-group { margin-top: 20px; }
+    .dp-group h3 {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font: bold 16px/1.5 Verdana, sans-serif;
+      text-wrap: balance;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 8px;
+    }
+    .dp-group h3 small {
+      margin-left: auto;
+      white-space: nowrap;
+      font-weight: normal;
+    }
+    .dp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: 12px;
+    }
+    .dp-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: white;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      box-shadow: 2px 2px #e3dfff;
+    }
+    .dp-card:hover, .dp-card:focus-visible {
+      background: #fff8df;
+      color: var(--ink);
+      border-color: #645798;
+    }
+    .dp-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .dp-name {
+      font-size: 16px;
+      color: #493bae;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    .dp-name::after { content: " ↗"; }
+    .dp-badge { font: 12px Verdana, sans-serif; }
+    .dp-badge::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--c);
+      border: 1px solid #302955;
+      margin-right: 5px;
+    }
+    .dp-tags { margin-top: auto; padding-top: 2px; color: #554a85; }
+    .dp-used { border-top: 1px dotted var(--line); padding-top: 6px; }
+    #dp-empty { margin-top: 18px; }
+    @media (max-width: 540px) {
+      .dp-controls label { flex-basis: 100%; }
+      .dp-controls .button { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="home">
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="window page-header">
+      <a class="brand" href="index.html">
+        <img src="assets/home/title.svg" alt="eightmanのお部屋 トップへ" width="326" height="36">
+      </a>
+      <div class="page-title">
+        <h1><span class="icon computer" aria-hidden="true"></span>DevDocs</h1>
+        <p>制作で使っている技術・サービスの公式ドキュメント集</p>
+      </div>
+    </header>
+
+    <div class="layout main-wrapper">
+      <nav aria-label="サイト内メニュー">
+        <details class="window" id="menu">
+          <summary><span class="icon folder" aria-hidden="true"></span>メニュー</summary>
+          <ul class="links">
+            <li><a href="index.html"><span class="icon house"></span>トップ</a></li>
+            <li><a href="blog.html"><span class="icon diary"></span>ブログ</a></li>
+            <li><a href="works.html"><span class="icon disk"></span>作品集</a></li>
+            <li><a href="uzume_player.html"><span class="icon music"></span>Uzume Player</a></li>
+            <li><a href="docs.html" aria-current="page"><span class="icon computer"></span>DevDocs</a></li>
+            <li><a href="library.html"><span class="icon books"></span>書庫</a></li>
+            <li><a href="quotes.html"><span class="icon star"></span>好きな言葉</a></li>
+            <li><a href="omikuji.html"><span class="icon fortune"></span>今日のおみくじ</a></li>
+            <li><a href="link.html"><span class="icon globe"></span>リンク集</a></li>
+            <li><a href="news.html"><span class="icon calendar"></span>更新履歴</a></li>
+            <li><a href="sitemap.html"><span class="icon map"></span>サイトマップ</a></li>
+          </ul>
+          <ul class="jump-links">
+            <li><a href="index.html#about">自己紹介</a></li>
+            <li><a href="index.html#tech">技術とか</a></li>
+            <li><a href="index.html#tools">制作環境</a></li>
+            <li><a href="index.html#policy">サイトポリシー</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <main id="main">
+        <div class="box">
+          <h2><span class="icon computer" aria-hidden="true"></span>ドキュメントを探す</h2>
+          <div class="dp-controls" role="search">
+            <label for="dp-search">技術名・用途・プロジェクト名
+              <input id="dp-search" type="search" placeholder="例　Swift DiffLoupe" autocomplete="off">
+            </label>
+            <label for="dp-filters">カテゴリ
+              <select id="dp-filters">
+                <option value="all">すべて</option>
+              </select>
+            </label>
+            <button type="button" class="button" id="dp-reset">条件をクリア</button>
+          </div>
+          <div class="dp-status">
+            <span id="dp-count" role="status"></span>
+            <span>各ドキュメントは新しいタブで開きます。</span>
+          </div>
+          <div id="dp-groups"></div>
+          <p id="dp-empty" hidden>該当するドキュメントがありません。キーワードやカテゴリを変えてみてください。</p>
+          <noscript>ドキュメントの一覧と検索には JavaScript が必要です。</noscript>
+          <div class="dp-status">
+            <a href="https://github.com/eightman999" target="_blank" rel="noopener">制作物を GitHub で見る</a>
+            <a href="#dp-search">検索欄に戻る</a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <p><a href="index.html">トップに戻る</a>　<a href="#top">▲ ページの先頭へ</a></p>
+      <p><small>Copyright &copy; 2001-2026 eightman999 All Rights Reserved.<br>サイト開設日: 2001年1月1日 / 最終更新日: <script>var d=new Date(document.lastModified);document.write(isNaN(d.getTime())?'2025年6月26日':d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日');</script></small></p>
+    </footer>
+  </div>
+
+  <script>
+  // ===== eightman999 が実際に使っている技術・サービス（GitHubリポジトリの実態ベース） =====
+  // 編集しやすいように1サービス=1オブジェクトの配列にしてあります。追加・削除はここだけ。
+  var GROUPS = [
+    { key: "infra",   label: "ホスティング & インフラ" },
+    { key: "ai",      label: "AI & エージェント" },
+    { key: "apple",   label: "Apple（macOS / iOS）" },
+    { key: "android", label: "Android / Kotlin" },
+    { key: "web",     label: "Web フロントエンド" },
+    { key: "game",    label: "ゲーム & クロスプラットフォーム" },
+    { key: "py",      label: "Python & ツール" },
+    { key: "mod",     label: "MOD制作 & ニッチ" }
+  ];
+
+  var SERVICES = [
+    // --- ホスティング & インフラ ---
+    { group:"infra", name:"GitHub Pages", category:"Hosting", color:"#2088FF",
+      tagline:"リポジトリから静的サイトを即公開",
+      desc:"このサイト（eightman999.github.io/web）やスキル集を無料でホスティング。",
+      tags:["静的ホスティング","独自ドメイン","HTTPS自動"], used:"web / hoi4-modding-skills",
+      url:"https://docs.github.com/pages" },
+    { group:"infra", name:"GitHub Actions", category:"CI/CD", color:"#58A6FF",
+      tagline:"Push / PR で自動ビルド & テスト",
+      desc:"各リポジトリのテスト・リリースを自動化するワークフロー基盤。",
+      tags:["YAMLワークフロー","自動テスト","リリース自動化"], used:"各リポジトリ",
+      url:"https://docs.github.com/actions" },
+    { group:"infra", name:"GitHub Releases", category:"Distribution", color:"#8957E5",
+      tagline:"バイナリとリリースノートを配布",
+      desc:"DiffLoupe や Ourin のビルド成果物をタグ付きで配布。",
+      tags:["タグ配布","バイナリ添付","自動ノート"], used:"DiffLoupe / Ourin",
+      url:"https://docs.github.com/repositories/releasing-projects-on-github" },
+    { group:"infra", name:"Cloudflare Workers", category:"Compute", color:"#F6821F",
+      tagline:"サーバーレスをエッジで実行",
+      desc:"おみくじAPI（jinjya-api）を世界中のエッジで低レイテンシ実行。",
+      tags:["サーバーレス","エッジ実行","Wrangler"], used:"jinjya-api",
+      url:"https://developers.cloudflare.com/workers/" },
+    { group:"infra", name:"Cloudflare D1", category:"Database", color:"#FBAD41",
+      tagline:"エッジで動くサーバーレスSQLite",
+      desc:"jinjya-api の神社・おみくじデータを保存するサーバーレスDB。",
+      tags:["SQLite互換","サーバーレス","マイグレーション"], used:"jinjya-api",
+      url:"https://developers.cloudflare.com/d1/" },
+    { group:"infra", name:"Firebase", category:"Backend", color:"#FFCA28",
+      tagline:"Firestore / 認証 / ホスティング",
+      desc:"Lunchon のリアルタイムデータと認証を支える BaaS。",
+      tags:["Firestore","Auth","Hosting"], used:"Lunchon",
+      url:"https://firebase.google.com/docs" },
+
+    // --- AI & エージェント ---
+    { group:"ai", name:"Claude Developer Platform", category:"AI", color:"#D97757",
+      tagline:"Claude API & Claude Code",
+      desc:"コード生成・AIエージェント連携・開発支援の中核として日常的に使用。",
+      tags:["Claude API","Claude Code","Tool Use"], used:"開発全般",
+      url:"https://platform.claude.com/docs" },
+    { group:"ai", name:"Model Context Protocol", category:"AI", color:"#8E75FF",
+      tagline:"AIとツールをつなぐ標準プロトコル",
+      desc:"自作のMCPサーバ群でローカルLLMやCLIをAIから操作可能に。",
+      tags:["MCPサーバ","ツール公開","stdio / SSE"], used:"mcp-lmstudio / mcp-codex-cli / mcp-hoi4",
+      url:"https://modelcontextprotocol.io/" },
+    { group:"ai", name:"LM Studio", category:"AI", color:"#5B5BD6",
+      tagline:"ローカルLLM実行環境",
+      desc:"手元のマシンでLLMを動かし、MCP経由でエージェントと連携。",
+      tags:["ローカルLLM","OpenAI互換API","GGUF"], used:"mcp-lmstudio / novllm",
+      url:"https://lmstudio.ai/docs" },
+
+    // --- Apple ---
+    { group:"apple", name:"Swift", category:"Language", color:"#F05138",
+      tagline:"Apple系ネイティブの主力言語",
+      desc:"macOSネイティブアプリを支える型安全なモダン言語。",
+      tags:["型安全","Concurrency","SwiftPM"], used:"Ourin / DiffLoupe / Kodukaityou_APP",
+      url:"https://www.swift.org/documentation/" },
+    { group:"apple", name:"SwiftUI", category:"UI", color:"#0A84FF",
+      tagline:"宣言的UIフレームワーク",
+      desc:"macOS / iOS のUIを宣言的に構築。プレビュー駆動で開発。",
+      tags:["宣言的UI","状態管理","Preview"], used:"DiffLoupe / NovelReader_apple",
+      url:"https://developer.apple.com/documentation/swiftui" },
+
+    // --- Android / Kotlin ---
+    { group:"android", name:"Kotlin", category:"Language", color:"#7F52FF",
+      tagline:"Android開発の主力言語",
+      desc:"Androidアプリ全般で使う簡潔で安全なJVM言語。",
+      tags:["JVM","Null安全","Coroutines"], used:"CivNomics / Novel_reader_app / WattTime",
+      url:"https://kotlinlang.org/docs/home.html" },
+    { group:"android", name:"Jetpack Compose", category:"UI", color:"#3DDC84",
+      tagline:"Androidの宣言的UIツールキット",
+      desc:"モダンなAndroid UIをComposeで構築。",
+      tags:["宣言的UI","Material 3","State"], used:"Androidアプリ各種",
+      url:"https://developer.android.com/develop/ui/compose" },
+
+    // --- Web フロントエンド ---
+    { group:"web", name:"TypeScript", category:"Language", color:"#3178C6",
+      tagline:"型付きJavaScript",
+      desc:"APIやWebフロントを型安全に書くための主力言語。",
+      tags:["静的型付け","型推論","tsconfig"], used:"jinjya-api / Lunchon",
+      url:"https://www.typescriptlang.org/docs/" },
+    { group:"web", name:"Web APIs（MDN）", category:"Web", color:"#5FA8F5",
+      tagline:"ブラウザAPIリファレンス",
+      desc:"Web Audio API など、Uzumeコンパイラの実装で参照。",
+      tags:["Web Audio","DOM","Fetch"], used:"Uzume / web",
+      url:"https://developer.mozilla.org/ja/docs/Web/API" },
+    { group:"web", name:"Quasar（Vue）", category:"Framework", color:"#42B883",
+      tagline:"Vueベースのアプリ基盤",
+      desc:"Lunchon のクロスプラットフォームフロントエンドを構築。",
+      tags:["Vue 3","Components","PWA"], used:"Lunchon",
+      url:"https://quasar.dev/" },
+
+    // --- ゲーム & クロスプラットフォーム ---
+    { group:"game", name:"Flutter", category:"Framework", color:"#02569B",
+      tagline:"Dart製クロスプラットフォームUI",
+      desc:"1つのコードベースでモバイルUIを構築。",
+      tags:["Dart","Hot Reload","Widget"], used:"Sedore",
+      url:"https://docs.flutter.dev/" },
+    { group:"game", name:"Godot Engine", category:"Game", color:"#478CBF",
+      tagline:"軽量オープンソースゲームエンジン",
+      desc:"GDScriptでゲームのプロトタイプを制作。",
+      tags:["GDScript","2D / 3D","Scene"], used:"incredible-investers / Kessler-Syndrome / chess-advance",
+      url:"https://docs.godotengine.org/" },
+
+    // --- Python & ツール ---
+    { group:"py", name:"Python", category:"Language", color:"#FFD43B",
+      tagline:"ツール・データ処理の主力",
+      desc:"GUIツールやデータ処理スクリプトを量産する万能言語。",
+      tags:["標準ライブラリ","データ処理","スクリプト"], used:"N-Editor / novllm / data-analyzer",
+      url:"https://docs.python.org/ja/3/" },
+    { group:"py", name:"Qt for Python（PySide6）", category:"GUI", color:"#41CD52",
+      tagline:"デスクトップGUIフレームワーク",
+      desc:"HOI4ツールやリーダーアプリのGUIを構築。",
+      tags:["Widgets","Signal / Slot","Qt Designer"], used:"N-Editor / NVPDA",
+      url:"https://doc.qt.io/qtforpython/" },
+
+    // --- MOD制作 & ニッチ ---
+    { group:"mod", name:"HOI4 Modding Wiki", category:"Modding", color:"#C0A062",
+      tagline:"Paradoxスクリプト公式リファレンス",
+      desc:"HOI4 MOD制作のイベント・OOB・各種定義の一次資料。",
+      tags:["Clausewitz","Events","OOB"], used:"japanese_fleet_mod / hoi4-modding-skills",
+      url:"https://hoi4.paradoxwikis.com/Modding" },
+    { group:"mod", name:"CWTools", category:"Tooling", color:"#8A63D2",
+      tagline:"Paradoxスクリプトの言語支援",
+      desc:"HOI4スクリプトの検証・補完を行うLSP / エディタ拡張。",
+      tags:["LSP","検証","補完"], used:"HOI4 MOD開発",
+      url:"https://github.com/cwtools/cwtools" },
+    { group:"mod", name:"UKADOC Project", category:"Spec", color:"#FF6699",
+      tagline:"伺かプロトコル公式仕様",
+      desc:"SHIORI / SakuraScript / SERIKO など Ourin 実装の一次資料。",
+      tags:["SHIORI","SakuraScript","SERIKO"], used:"Ourin",
+      url:"https://ssp.shillest.net/ukadoc/manual/index.html" }
+  ];
+
+  (function () {
+    const groups = document.getElementById('dp-groups');
+    const filters = document.getElementById('dp-filters');
+    const search = document.getElementById('dp-search');
+    const empty = document.getElementById('dp-empty');
+    const count = document.getElementById('dp-count');
+
+    function normalize(value) {
+      return value.normalize('NFKC').toLowerCase();
+    }
+
+    function element(tag, className, text = '') {
+      const el = document.createElement(tag);
+      el.className = className;
+      el.textContent = text;
+      return el;
+    }
+
+    function card(service) {
+      const link = element('a', 'dp-card');
+      link.href = service.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.style.setProperty('--c', service.color);
+      link.setAttribute('aria-label', service.name + ' のドキュメントを新しいタブで開く');
+      const title = element('span', 'dp-card-top');
+      title.append(element('strong', 'dp-name', service.name), element('span', 'dp-badge', service.category));
+      link.append(
+        title,
+        element('b', 'dp-tagline', service.tagline),
+        element('span', 'dp-desc', service.desc),
+        element('span', 'dp-tags', service.tags.join(' / ')),
+        element('span', 'dp-used', '使用先　' + service.used)
+      );
+      return link;
+    }
+
+    function render() {
+      const terms = normalize(search.value).trim().split(/\s+/);
+      let total = 0;
+      groups.replaceChildren();
+      for (const group of GROUPS) {
+        if (filters.value !== 'all' && filters.value !== group.key) continue;
+        const items = SERVICES.filter(s => {
+          if (s.group !== group.key) return false;
+          const text = normalize([s.name, s.category, s.tagline, s.desc, ...s.tags, s.used,
+            group.key, group.label].join(' '));
+          return terms.every(term => text.includes(term));
+        });
+        if (!items.length) continue;
+        total += items.length;
+        const section = element('section', 'dp-group');
+        const heading = element('h3', 'dp-group-head');
+        const icon = element('span', 'icon folder');
+        icon.setAttribute('aria-hidden', 'true');
+        heading.append(icon, group.label, element('small', 'cnt', items.length + ' 件'));
+        const grid = element('div', 'dp-grid');
+        grid.append(...items.map(card));
+        section.append(heading, grid);
+        groups.append(section);
+      }
+      empty.hidden = total > 0;
+      count.textContent = total + ' / ' + SERVICES.length + ' 件を表示';
+    }
+
+    for (const group of GROUPS) filters.add(new Option(group.label, group.key));
+    filters.addEventListener('change', render);
+    search.addEventListener('input', render);
+    document.getElementById('dp-reset').addEventListener('click', () => {
+      filters.value = 'all';
+      search.value = '';
+      render();
+      search.focus();
+    });
+    render();
+  })();
+  </script>
+
+</body>
+</html>
