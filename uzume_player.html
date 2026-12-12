@@ -54,17 +54,17 @@
         <div class="box">
           <h2><label for="uzume-editor">Uzume 譜面エディタ</label></h2>
           <p class="actions">「コンパイル」後に再生できます。<a href="#samples">サンプルを選ぶ</a></p>
-          <textarea id="uzume-editor" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">// Uzume code here
+          <textarea id="uzume-editor" readonly rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">// Uzume code here
 set tempo(120);
 set wave(sine);
 melody = measure [nC4-1, nD4-1, nE4-1, nF4-1];
 read(melody);</textarea>
           <div class="actions">
-            <button id="compile-btn" class="button">コンパイル</button>
+            <button id="compile-btn" class="button" disabled>コンパイル</button>
             <button id="play-btn" class="button" disabled>▶ 再生</button>
             <button id="stop-btn" class="button" disabled>■ 停止</button>
             <label for="volume" class="volume-control">音量
-              <input type="range" id="volume" min="0" max="100" value="50">
+              <input type="range" id="volume" disabled min="0" max="100" value="50">
               <span id="volume-value" aria-hidden="true">50%</span>
             </label>
           </div>
@@ -72,20 +72,21 @@ read(melody);</textarea>
             <button id="download-midi-btn" class="button" disabled><span class="icon disk" aria-hidden="true"></span>MIDI保存</button>
             <button id="download-mp3-btn" class="button" disabled><span class="icon music" aria-hidden="true"></span>MP3保存</button>
           </div>
-          <p id="status-message" role="status"></p>
+          <p id="status-message" role="status">Uzume を読み込んでいます…</p>
+          <noscript>譜面の編集や再生には JavaScript が必要です。</noscript>
         </div>
 
         <div class="box" id="samples">
           <h2>サンプルコード</h2>
           <p>選んだ譜面でエディタの内容を置き換えます。</p>
           <div class="actions">
-            <button class="button example-btn" data-example="simple">シンプルなメロディ</button>
-            <button class="button example-btn" data-example="chord">コード進行</button>
-            <button class="button example-btn" data-example="multitrack">マルチトラック</button>
-            <button class="button example-btn" data-example="dynamics">強弱とアーティキュレーション</button>
-            <button class="button example-btn" data-example="hotaru">蛍の光</button>
-            <button class="button example-btn" data-example="daisy">デイジー・ベル</button>
-            <button class="button example-btn" data-example="newfeatures">新機能デモ</button>
+            <button class="button example-btn" disabled data-example="simple">シンプルなメロディ</button>
+            <button class="button example-btn" disabled data-example="chord">コード進行</button>
+            <button class="button example-btn" disabled data-example="multitrack">マルチトラック</button>
+            <button class="button example-btn" disabled data-example="dynamics">強弱とアーティキュレーション</button>
+            <button class="button example-btn" disabled data-example="hotaru">蛍の光</button>
+            <button class="button example-btn" disabled data-example="daisy">デイジー・ベル</button>
+            <button class="button example-btn" disabled data-example="newfeatures">新機能デモ</button>
           </div>
         </div>
 
@@ -789,7 +790,7 @@ track verse2_descant {
 `
     };
   </script>
-  <script src="uzume_ui.js"></script>
+  <script src="uzume_ui.js?v=2"></script>
 
 </body>
 </html>
